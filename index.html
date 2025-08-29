@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>bin payload</title>
+</head>
+
+<body>
+  <h1>Upload images</h1>
+  <form id="uploadForm">
+    <input id="fileInput" type="file" name="files" accept="image/*" />
+    <button type="submit">Send to /data</button>
+  </form>
+
+  <pre id="log"></pre>
+
+  <script>
+    const form = document.getElementById('uploadForm')
+    const input = document.getElementById('fileInput')
+    const log = document.getElementById('log')
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault()
+
+      const file = input.files[0]
+      if (!file) {
+        log.textContent = 'No file selected'
+        return
+      }
+
+      for (let i = 0; i < 25; i++) {
+        await fetch(`http://localhost:8090/data/${file.name}`, {
+          method: 'POST',
+          body: file
+        })
+      }
+      log.textContent = 'All requests have been sent'
+    })
+  </script>
+
+</body>
+
+</html>
